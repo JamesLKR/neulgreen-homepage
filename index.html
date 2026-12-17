@@ -495,6 +495,19 @@ footer{background:var(--forest);color:rgba(255,255,255,.78);padding-block:clamp(
 .sns.lt a{color:#fff;border:1px solid rgba(255,255,255,.3)}.sns.lt a:hover{background:rgba(255,255,255,.12)}
 .sns.dk a{border:1px solid var(--line)}.sns.dk a:hover{background:#fff}
 @media(max-width:600px){.hd-r .sns{display:none}}
+
+/* 모바일 보정 */
+@media(max-width:767px){
+.shead{height:52svh;min-height:340px}
+.float{top:auto;bottom:16px;right:16px;width:auto;aspect-ratio:auto;border-radius:30px;flex-direction:row;gap:8px;padding:12px 44px 12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.float .t{font-size:14px}.float .go{font-size:14px}.float .go svg{width:16px}
+.float .x{top:50%;right:6px;transform:translateY(-50%);width:28px;height:28px;border:0}
+.sign{gap:10px;font-size:15px}.sign span{flex-basis:100%}.sign b{font-size:24px}.sign .sg{height:60px;transform:none}
+.details.alltbl summary,details.alltbl>summary{display:flex}
+}
+.alltbl summary{display:none;align-items:center;justify-content:center;gap:8px;height:52px;margin-top:24px;border:1px solid var(--ink);border-radius:26px;font-family:Pretendard,sans-serif;font-weight:600;cursor:pointer;list-style:none}
+.alltbl summary::-webkit-details-marker{display:none}
+.alltbl[open] summary .o{display:none}.alltbl:not([open]) summary .c{display:none}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -827,7 +840,7 @@ biz.forEach(b=>pages['biz-'+b.r]=()=>{const rel=proj.filter(p=>p.a.includes(b.r)
 
 const worksPage=f=>{const L=f?proj.filter(p=>p.a.includes(f)):proj;const g=groups[2];
  return sec(`<h2 class="h2">시공실적</h2><div class="ttabs">${g.tabs.map(([h,n])=>`<a href="#${h}" class="${(h==='works'&&!f)||h==='works-'+f?'on':''}">${n}</a>`).join('')}</div>${L.length?`<div class="grid4">${L.map(p=>`<a class="card" href="#work-${p.id}"><div class="ph"><img src="img/${p.img[0]}" alt="${p.t}" loading="lazy"></div><p class="cat"><span>${p.c}</span><span>${p.d}</span></p><h3>${p.t}<span class="rc">${arr}</span></h3></a>`).join('')}</div>`:'<p class="empty">이 분야의 실적 사진을 준비 중입니다.</p>'}`)
- +(f?'':sec(`<h2 class="h2" style="font-size:var(--f-h3)">주요 공사실적 전체</h2><p class="note" style="margin-top:10px">2026 공사지명원 실적과 추가 현장 · 도급 금액은 표시하지 않았습니다.</p><div class="scroll"><table class="tbl stack"><thead><tr><th>공사명</th><th>발주처</th><th>공사기간</th><th>참여 공정</th></tr></thead><tbody>${allWorks.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,'white'))};
+ +(f?'':sec(`<h2 class="h2" style="font-size:var(--f-h3)">주요 공사실적 전체</h2><p class="note" style="margin-top:10px">2026 공사지명원 실적과 추가 현장 · 도급 금액은 표시하지 않았습니다.</p><details class="alltbl" ${matchMedia('(max-width:767px)').matches?'':'open'}><summary><span class="o">전체 실적 표 보기 (${allWorks.length}건)</span><span class="c">표 접기</span></summary><div class="scroll"><table class="tbl stack"><thead><tr><th>공사명</th><th>발주처</th><th>공사기간</th><th>참여 공정</th></tr></thead><tbody>${allWorks.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`,'white'))};
 pages.works=()=>worksPage('');
 ['paint','water','wet','remodel'].forEach(k=>pages['works-'+k]=()=>worksPage(k));
 
@@ -915,6 +928,7 @@ const route=()=>{
   const head=r.startsWith('biz-')?biz.find(b=>'biz-'+b.r===r).img:g.img;
   S.innerHTML=`<div class="shead"><img src="img/${head}" alt=""><div><h1>${g.e}</h1><p>${g.s}</p></div></div><nav class="stabs" aria-label="${g.n} 하위 메뉴">${g.tabs.map(([h,n])=>`<a href="#${h}" class="${h===cur?'on':''}">${n}</a>`).join('')}</nav>`+pages[r]();
   H.hidden=true;S.hidden=false;
+  const on=S.querySelector('.stabs a.on');if(on){const nb=on.parentNode;nb.scrollLeft=on.offsetLeft-(nb.clientWidth-on.offsetWidth)/2}
   document.title=(g.tabs.find(([h])=>h===cur)||[0,g.n])[1]+' · 늘푸른건설';
   scrollTo({top:0,behavior:'instant'});
 };
