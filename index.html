@@ -101,9 +101,9 @@ header.solid{background:rgba(246,244,239,.86)}
 @keyframes zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,24,18,.25) 0%,rgba(13,24,18,0) 30%,rgba(13,24,18,.35) 55%,rgba(13,24,18,.88) 100%)}
 .hero-in{position:absolute;z-index:2;inset:auto 0 0;padding:0 var(--pad) clamp(30px,3vw,56px)}
-.hero h1{font-size:clamp(34px,4.4vw,84px);font-weight:600;line-height:1.15;letter-spacing:-.025em;max-width:16em}
+.hero h1{font-size:clamp(20px,2.2vw,42px);font-weight:600;line-height:1.3;letter-spacing:-.02em;max-width:16em}
 .hero .sub{font-family:Pretendard,sans-serif;font-size:var(--f-body);color:rgba(255,255,255,.82);margin-top:18px;max-width:40em}
-.hlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,40px);margin-top:clamp(36px,4.6vw,88px)}
+.hlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,40px);margin-top:clamp(28px,3vw,56px)}
 .hitem{position:relative;padding-top:22px;color:rgba(255,255,255,.55);cursor:pointer;transition:color .4s}
 .hitem::before,.hitem::after{content:"";position:absolute;left:0;top:0;height:2px;background:rgba(255,255,255,.25);width:100%}
 .hitem::after{background:#fff;width:0}
@@ -112,12 +112,12 @@ header.solid{background:rgba(246,244,239,.86)}
 @keyframes bar{to{width:100%}}
 .hitem .n{font-size:clamp(14px,.94vw,18px);font-weight:600}
 .hitem h3{font-size:clamp(22px,1.56vw,30px);font-weight:600;margin-top:4px}
-.hitem .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s}
-.hitem.on .more{grid-template-rows:1fr}
+.hitem .more{display:grid;grid-template-rows:1fr;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.hitem.on .more{opacity:1;visibility:visible}
 .hitem .more>div{overflow:hidden}
 .hitem p{font-family:Pretendard,sans-serif;font-size:clamp(14px,.94vw,17px);font-weight:500;line-height:1.7;margin:10px 0 16px;color:rgba(255,255,255,.85)}
 .hitem .btn{height:40px;font-size:15px}
-@media(max-width:767px){.hlist{grid-template-columns:1fr}.hitem:not(.on){display:none}.hero h1{font-size:30px}}
+@media(max-width:767px){.hlist{grid-template-columns:1fr}.hitem:not(.on){display:none}.hitem p{min-height:5.1em}.hero h1{font-size:22px}}
 
 /* projects */
 .sec{padding-block:var(--secY)}
@@ -587,7 +587,7 @@ footer{background:var(--forest);color:rgba(255,255,255,.78);padding-block:clamp(
   </div>
 </section>
 
-<section class="sec" id="h-values">
+<section class="sec" id="h-values" hidden>
   <div class="wrap">
     <div class="head" style="justify-content:center;text-align:center"><div><p class="label" style="justify-content:center">CORE VALUES</p><h2 class="h2">신뢰 · 안전 · 원칙</h2></div></div>
     <div class="vtabs" id="vtabs" role="tablist"></div>
@@ -656,7 +656,7 @@ const biz=[
  {k:'방수',e:'Waterproofing',r:'water',img:'sr1.jpg',d:'아파트·상가·공공건물 옥상의 우레탄·시트 방수와 화장실 도막·액체방수를 시공합니다. 하자가 잦은 부위를 먼저 점검하고, 바탕 처리부터 상도까지 공정 순서를 지킵니다.',t:['옥상 우레탄 방수','시트 방수','화장실 도막·액체방수','누수 보수'],
   st:'누수는 원인을 찾는 데서 해결이 시작됩니다. 현장을 먼저 보고, 바탕부터 다시 만드는 방수를 합니다.',
   sp:[['시공 범위','옥상 우레탄·시트 방수, 화장실 도막·액체방수, 외벽·공용부 방수, 누수 보수'],['관련 면허','방수공사업 (주력 분야)'],['보유 자격','방수기능사 1명'],['주요 실적','아파트·주상복합·상가 옥상 방수, 강화군 보건소 옥상 방수']]},
- {k:'습식',e:'Masonry & Plaster',r:'wet',img:'gd1.jpg',d:'미장·조적·타일 등 습식 공정을 시공합니다. 학교 화장실 조적, 엘리베이터 피트 내벽 미장, 콘크리트 벽 바탕 만들기처럼 마감 품질을 좌우하는 기초 공정을 직영팀이 맡습니다.',t:['미장','조적','타일','바탕 정리'],
+ {k:'습식',e:'Masonry & Plaster',r:'wet',img:'gd-wall.jpg',d:'미장·조적·타일 등 습식 공정을 시공합니다. 학교 화장실 조적, 엘리베이터 피트 내벽 미장, 콘크리트 벽 바탕 만들기처럼 마감 품질을 좌우하는 기초 공정을 직영팀이 맡습니다.',t:['미장','조적','타일','바탕 정리'],
   st:'반듯한 벽과 바닥이 모든 마감의 기준이 됩니다. 미장·조적·타일을 직영팀이 직접 시공합니다.',
   sp:[['시공 범위','미장, 조적, 타일, 콘크리트 면 바탕 정리'],['관련 면허','습식공사업 (주력 분야)'],['주요 실적','강화 교동중고등학교 환경개선공사(조적·미장), 소방센터, 군 훈련장, 공원 시설 등 신축공사의 조적·미장'],['함께 하는 공종','도장·방수와 묶어 한 번에 시공 가능']]},
  {k:'리모델링',e:'Remodeling',r:'remodel',img:'sc2.jpg',d:'노후 교실·복도, 화장실, 사무실을 고쳐 다시 쓰게 만듭니다. 초등학교 교실 리모델링과 지하철 역사 노후화장실 개량처럼 철거 뒤 바탕 정리부터 도장·방수·습식 마감까지 한 회사가 맡는 개량 공사를 수행합니다.',t:['학교 교실·복도','화장실 개량','사무실·매장','천장·벽체 마감'],
@@ -665,7 +665,7 @@ const biz=[
 
 /* 시공실적: id, 사진들, 분야, 기간, 제목, 발주처, 위치, 규모, 공종, 원도급, 설명 */
 const proj=[
- {id:'gyodong',n:1,img:['gd1.jpg','gd2.jpg','gd3.jpg','gd4.jpg','gd5.jpg','gd6.jpg','gd7.jpg'],sq:'gd-sq2.jpg',a:['wet','water','remodel'],c:'습식 · 방수 · 리모델링',d:'',t:'강화 교동중고등학교 환경개선공사',o:'',w:'',s:'',g:'화장실 리모델링 조적, 화장실 방수, 엘리베이터 피트 내벽 미장',m:'',x:'노후 화장실을 철거한 뒤 벽돌로 칸막이벽을 새로 쌓고, 바닥과 벽체 하부에 방수층을 만들었습니다. 엘리베이터 피트 내벽은 미장으로 면을 고르게 잡았습니다. 마감 품질을 좌우하는 습식 공정을 직영팀이 직접 시공했습니다.',cap:['화장실 칸막이벽 조적','조적 벽체 쌓기','조적 벽체와 배관 정리','상부 조적 작업','화장실 바닥 방수','엘리베이터 피트 내벽 미장','엘리베이터 피트 내벽 미장']},
+ {id:'gyodong',n:1,img:['gd-wall.jpg','gd3.jpg','gd4.jpg','gd5.jpg','gd6.jpg','gd7.jpg'],sq:'gd-sq3.jpg',a:['wet','water','remodel'],c:'습식 · 방수 · 리모델링',d:'',t:'강화 교동중고등학교 환경개선공사',o:'',w:'',s:'',g:'화장실 리모델링 조적, 화장실 방수, 엘리베이터 피트 내벽 미장',m:'',x:'노후 화장실을 철거한 뒤 벽돌로 칸막이벽을 새로 쌓고, 바닥과 벽체 하부에 방수층을 만들었습니다. 엘리베이터 피트 내벽은 미장으로 면을 고르게 잡았습니다. 마감 품질을 좌우하는 습식 공정을 직영팀이 직접 시공했습니다.',cap:['화장실 칸막이벽 조적','조적 벽체와 배관 정리','상부 조적 작업','화장실 바닥 방수','엘리베이터 피트 내벽 미장','엘리베이터 피트 내벽 미장']},
  {id:'marble',n:1,img:['mb1.jpg','mb2.jpg','mb3.jpg'],sq:'mb2-sq.jpg',a:['paint'],c:'바닥 도장 · 마블 에폭시',d:'',t:'사무실·매장 마블 에폭시 바닥',o:'',w:'',s:'',g:'마블 에폭시 바닥 도장',m:'',x:'대리석 무늬가 흐르듯 이어지는 마블 에폭시로 사무실·매장 바닥을 마감했습니다. 이음매 없는 광택면이라 청소가 쉽고, 공간이 한층 고급스러워집니다.',cap:['마블 에폭시 마감 전경','매장 통로','사무실 공간']},
  {id:'school',n:1,img:['sc2.jpg','sc1.jpg','sc3.jpg','sc4.jpg','sc7.jpg','sc6.jpg','sc8.jpg','sc5.jpg','sc10.jpg','sc9.jpg'],sq:'sc1-sq.jpg',a:['remodel','paint'],c:'리모델링 · 도장',d:'',t:'초등학교 교실·복도 리모델링',o:'',w:'',s:'',g:'벽체 보수, 퍼티, 도장, 수납가구 마감',m:'',x:'노후 교실과 복도를 아이들이 머물고 싶은 공간으로 바꿨습니다. 벽체 보수와 퍼티, 도장, 수납가구 마감까지 공정별로 이어서 시공했습니다.',cap:['완성된 교실','교실 출입부 하우스형 벽체','복도 전경','복도 수납장','벽체 마감','창가 벤치 시공','교실 벽체 보수','수납장 도장','벽면 도장','계단실 벽면 보수 전']},
  {id:'yonghyeon',n:1,img:['yh1.jpg','yh5.jpg','yh3.jpg','yh2.jpg','yh4.jpg','yh6.jpg'],sq:'yh1-sq.jpg',a:['paint'],c:'도장',d:'2025.06',t:'용현여자중학교 계단실 부분도장공사',o:'',w:'',s:'',g:'벽면 보수, 퍼티, 도장',m:'',x:'들뜨고 벗겨진 계단실 벽을 긁어내고 퍼티로 바탕을 다시 잡은 뒤, 기존 투톤 색상에 맞춰 다시 칠했습니다.',cap:['시공 후 계단실','시공 전 박리된 벽면','도장 작업','출입구 시공 후','계단실 시공 후','계단실 시공 후']},
@@ -875,7 +875,7 @@ const albums=[
  {id:'shoproof',t:'상가 옥상 우레탄 방수',c:'방수',w:'shoproof',img:["g-shoproof-1.jpg", "g-shoproof-2.jpg", "g-shoproof-3.jpg", "g-shoproof-4.jpg", "g-shoproof-5.jpg", "g-shoproof-6.jpg", "g-shoproof-7.jpg", "g-shoproof-8.jpg", "g-shoproof-9.jpg", "g-shoproof-10.jpg", "g-shoproof-11.jpg", "g-shoproof-12.jpg", "g-shoproof-13.jpg", "g-shoproof-14.jpg", "g-shoproof-15.jpg"]},
  {id:'yonghyeon',t:'용현여중 부분도장',c:'도장',w:'yonghyeon',img:["g-yonghyeon-1.jpg", "g-yonghyeon-2.jpg", "g-yonghyeon-3.jpg", "g-yonghyeon-4.jpg", "g-yonghyeon-5.jpg", "g-yonghyeon-6.jpg", "g-yonghyeon-7.jpg", "g-yonghyeon-8.jpg", "g-yonghyeon-9.jpg", "g-yonghyeon-10.jpg", "g-yonghyeon-11.jpg"]},
  {id:'osan',t:'오산 공장 스타코플렉스',c:'도장 · 외단열',w:'osan',img:["g-osan-1.jpg", "g-osan-2.jpg", "g-osan-3.jpg", "g-osan-4.jpg", "g-osan-5.jpg", "g-osan-6.jpg", "g-osan-7.jpg", "g-osan-8.jpg"]},
- {id:'gyodong',t:'강화 교동중고 환경개선',c:'습식 · 방수',w:'gyodong',img:["g-gyodong-1.jpg", "g-gyodong-2.jpg", "g-gyodong-3.jpg", "g-gyodong-4.jpg", "g-gyodong-5.jpg", "g-gyodong-6.jpg", "g-gyodong-7.jpg"]},
+ {id:'gyodong',t:'강화 교동중고 환경개선',c:'습식 · 방수',w:'gyodong',img:["g-gyodong-1.jpg", "g-gyodong-3.jpg", "g-gyodong-4.jpg", "g-gyodong-5.jpg", "g-gyodong-6.jpg", "g-gyodong-7.jpg"]},
  {id:'health',t:'강화군 보건소 옥상 시트 방수',c:'방수',w:'health',img:["g-health-1.jpg", "g-health-2.jpg", "g-health-3.jpg", "g-health-4.jpg"]},
  {id:'marble',t:'사무실·매장 마블 에폭시',c:'바닥 도장',w:'marble',img:["g-marble-1.jpg", "g-marble-2.jpg", "g-marble-3.jpg"]},
  {id:'parking',t:'주차라인 도장',c:'도장',w:'parking',img:["g-parking-1.jpg", "g-parking-2.jpg", "g-parking-3.jpg", "g-parking-4.jpg"]},
