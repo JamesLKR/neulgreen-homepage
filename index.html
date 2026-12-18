@@ -696,13 +696,26 @@ const allWorks=[
  ['대한적십자사 인천광역시 북부봉사관 건축공사','대한적십자사 인천광역시지사','2023.05–2023.08','도장'],
  ['22-해병-0사단 간부숙소 시설공사','제2해병사단','2024.08–2024.12','도장, 석공'],
  ['1호선 선학역 노후화장실 개량공사','인천교통공사','2024.09–2024.11','도장, 방수, 습식, 석공'],
- ['우성 꾸메마을 주상복합 아파트 외부도장 및 방수공사','민간','2025.05–2025.06','도장, 방수'],
- ['용현여자중학교 계단실 부분도장공사','-','2025.06','도장'],
+ ['명지대학교 인문캠퍼스 국제관','명지대','2025.01–2025.02','도장'],
+ ['인천 1호선 동막역 3번 출입구 이동편의시설 설치공사','인천교통공사','2025.04–2025.11','석공'],
+ ['오산공장 신축공사','하나산업','2025.05–2025.11','도장'],
+ ['간석동 우성꾸메마을 아파트 재도장 및 방수공사','우성꾸메마을 입주자대표','2025.05–2025.06','도장, 방수'],
+ ['안양교회 교육관 방수공사','안양교회','2025.05','도장'],
+ ['용현여중 부분도장','용현여중','2025.06','도장'],
+ ['강화 교동보건소 그린리모델링','강화군','2025.10','도장, 타일'],
+ ['광명 국립소방박물관 건립사업','소방청','2025.02–2026.01','도장'],
+ ['강화 교동중고등학교 특수학급 교육환경개선공사','교동중고등학교','2026.01–2026.02','조적, 타일, 방수, 미장'],
+ ['청라국제도시 노면표시 도색공사','인천시설공단','2026.03–2026.12','노면도색'],
+ ['광주 신축빌라 208호','㈜다성건설','2026.04–2026.09','도장'],
+ ['만수동 햇빛마을 벽산아파트 리모델링','개인 고객','2026.04–2026.05','리모델링'],
+ ['동대문구 태평교회 인테리어','태평교회','2026.06–2026.07','도장'],
+ ['문학동 극동빌라 도장 및 옥상방수','극동빌라','2026.06','도장, 방수'],
+ ['강화 석포리 경로당 도장 및 방수공사','강화군청','2026.07–2026.08','도장, 방수'],
+ ['당산동 대흥빌딩 화장실 리모델링','대흥빌딩','2026.07–2026.09','방수, 타일'],
  ['초등학교 교실·복도 리모델링','-','-','리모델링, 도장'],
  ['강화군 보건소 옥상 시트·우레탄 방수공사','-','-','방수'],
  ['상가 옥상 우레탄 방수공사','-','-','방수'],
  ['사무실·매장 마블 에폭시 바닥','-','-','바닥 도장'],
- ['강화 교동중고등학교 환경개선공사','-','-','조적, 방수, 미장'],
  ['화장실 도막방수·액체방수','-','-','방수'],
  ['공장 실내 주차라인 도장','-','-','도장']];
 
@@ -835,7 +848,7 @@ biz.forEach(b=>pages['biz-'+b.r]=()=>{const rel=proj.filter(p=>p.a.includes(b.r)
 
 const worksPage=f=>{const L=f?proj.filter(p=>p.a.includes(f)):proj;const g=groups[2];
  return sec(`<h2 class="h2">시공실적</h2><div class="ttabs">${g.tabs.map(([h,n])=>`<a href="#${h}" class="${(h==='works'&&!f)||h==='works-'+f?'on':''}">${n}</a>`).join('')}</div>${L.length?`<div class="grid4">${L.map(p=>`<a class="card" href="#work-${p.id}"><div class="ph"><img src="img/${p.img[0]}" alt="${p.t}" loading="lazy"></div><p class="cat"><span>${p.c}</span><span>${p.d}</span></p><h3>${p.t}<span class="rc">${arr}</span></h3></a>`).join('')}</div>`:'<p class="empty">이 분야의 실적 사진을 준비 중입니다.</p>'}`)
- +(f?'':sec(`<h2 class="h2" style="font-size:var(--f-h3)">주요 공사실적 전체</h2><p class="note" style="margin-top:10px">2026 공사지명원 실적과 추가 현장 · 도급 금액은 표시하지 않았습니다.</p><details class="alltbl" ${matchMedia('(max-width:767px)').matches?'':'open'}><summary><span class="o">전체 실적 표 보기 (${allWorks.length}건)</span><span class="c">표 접기</span></summary><div class="scroll"><table class="tbl stack"><thead><tr><th>공사명</th><th>발주처</th><th>공사기간</th><th>참여 공정</th></tr></thead><tbody>${allWorks.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`,'white'))};
+ +(f?'':sec(`<h2 class="h2" style="font-size:var(--f-h3)">주요 공사실적 전체</h2><p class="note" style="margin-top:10px">2027 공사지명원 실적과 추가 현장 · 도급 금액은 표시하지 않았습니다.</p><details class="alltbl" ${matchMedia('(max-width:767px)').matches?'':'open'}><summary><span class="o">전체 실적 표 보기 (${allWorks.length}건)</span><span class="c">표 접기</span></summary><div class="scroll"><table class="tbl stack"><thead><tr><th>공사명</th><th>발주처</th><th>공사기간</th><th>참여 공정</th></tr></thead><tbody>${allWorks.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`,'white'))};
 pages.works=()=>worksPage('');
 ['paint','water','wet','remodel'].forEach(k=>pages['works-'+k]=()=>worksPage(k));
 
