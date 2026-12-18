@@ -569,7 +569,7 @@ footer{background:var(--forest);color:rgba(255,255,255,.78);padding-block:clamp(
     <div class="figs">
       <div class="fig"><b>4<small>종</small></b><span>전문건설업 면허<br>주력 도장·방수·습식</span></div>
       <div class="fig"><b>8.6<small>억 원</small></b><span>시공능력평가액<br>2026년 기준</span></div>
-      <div class="fig"><b>29<small>건</small></b><span>주요 공사실적<br>(2027 지명원 기준)</span></div>
+      <div class="fig"><b><span class="workCount">35</span><small>건 이상</small></b><span>주요 공사실적<br>지명원·추가 현장 포함</span></div>
       <div class="fig"><b>2000<small>년~</small></b><span>현장 경력의 시작<br>2022년 법인 설립</span></div>
     </div>
   </div>
@@ -719,6 +719,9 @@ const allWorks=[
  ['사무실·매장 마블 에폭시 바닥','-','-','바닥 도장'],
  ['화장실 도막방수·액체방수','-','-','방수'],
  ['공장 실내 주차라인 도장','-','-','도장']];
+
+/* 실적 건수는 위 표의 행 수로 자동 계산: 표에 한 줄 추가하면 메인·회사소개 숫자도 바뀜 */
+document.querySelectorAll('.workCount').forEach(e=>e.textContent=allWorks.length);
 
 const news=[
  {img:'fm-sq.jpg',c:'현장 갤러리',d:'2026.01',t:'광명 국립소방박물관 건립사업 도장공사 완료',s:'로비홀, 복도, 계단실, 세미나실 등 박물관 내부 도장을 퍼티 바탕 작업부터 마감까지 시공했습니다.',go:'gallery-museum'},
@@ -874,7 +877,7 @@ ${[['도장공사업','건축물 내·외부 도장, 바탕 처리, 외벽 마�
 +sec(`<div class="center"><h2 class="h2" style="font-size:var(--f-h3)">등록증</h2><p class="desc" style="margin-top:16px">건설업등록증, 건설업등록수첩(변경사항 포함), 사업자등록증 사본입니다. 사진을 누르면 크게 볼 수 있습니다.</p></div>${frames([['c-reg.jpg','건설업등록증','도장·습식·방수·석공사업'],['c-su.jpg','건설업등록수첩','인천미추홀구 2022-4-1'],['c-su2.jpg','건설업등록수첩 변경사항','2025.1.20 대표자 변경'],['c-biz.jpg','사업자등록증','주식회사 늘푸른건설']],'five')}`,'white');
 
 pages.cert=()=>sec(`<h2 class="ptitle">인증·자격</h2><p class="desc" style="max-width:900px;margin-top:20px">전문건설업 면허와 국가기술자격을 갖춘 인력이 현장을 맡습니다.</p>`)
-+`<section class="sec nums"><div class="wrap"><h2>숫자로 보는 늘푸른건설</h2><div class="ngrid"><div><b>4<small>종</small></b><span>전문건설업 면허</span></div><div><b>5<small>건</small></b><span>국가기술자격<br>건축도장기능사 4 · 방수기능사 1</span></div><div><b>29<small>건</small></b><span>주요 공사실적 (2027 지명원 기준)</span></div></div></div></section>`
++`<section class="sec nums"><div class="wrap"><h2>숫자로 보는 늘푸른건설</h2><div class="ngrid"><div><b>4<small>종</small></b><span>전문건설업 면허</span></div><div><b>5<small>건</small></b><span>국가기술자격<br>건축도장기능사 4 · 방수기능사 1</span></div><div><b>${allWorks.length}<small>건 이상</small></b><span>주요 공사실적 (지명원·추가 현장 포함)</span></div></div></div></section>`
 +sec(`<div class="center"><h2 class="h2" style="font-size:var(--f-h3)">국가기술자격증</h2><p class="desc" style="margin-top:16px">개인정보 보호를 위해 생년월일은 별표(*)로 가렸습니다. 사진을 누르면 크게 볼 수 있습니다.</p></div>${frames([['q5.jpg','건축도장기능사','대표이사 김예주'],['q2.jpg','건축도장기능사','총괄이사 김기원'],['q1.jpg','방수기능사','총괄이사 김기원'],['q3.jpg','건축도장기능사','이경륜'],['q4.jpg','건축도장기능사','이경은']],'five')}`,'white');
 
 const newsPage=k=>{const L=k?news.filter(n=>n.c===ncat[k]):news;const g=groups[4];
