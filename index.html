@@ -251,6 +251,7 @@ footer{background:var(--forest);color:rgba(255,255,255,.78);padding-block:clamp(
 .shead div{position:relative;z-index:1;padding-inline:var(--pad)}
 .shead h1{font-size:var(--f-h2);font-weight:600;line-height:1.1;letter-spacing:-.02em}
 .shead p{font-size:clamp(15px,.94vw,18px);font-weight:600;margin-top:16px;color:rgba(255,255,255,.85)}
+#sub{padding-top:clamp(88px,7vw,134px)}
 .stabs{position:sticky;top:clamp(88px,7vw,134px);z-index:30;background:var(--stone);border-bottom:1px solid var(--line);height:clamp(76px,4.6vw,88px);display:flex;align-items:center;gap:8px;padding-inline:var(--pad);overflow-x:auto;scrollbar-width:none}
 .stabs::-webkit-scrollbar{display:none}
 .stabs a{flex:none;height:42px;display:inline-flex;align-items:center;padding:0 22px;border-radius:21px;font-size:clamp(15px,.94vw,18px);font-weight:600;color:var(--ink2)}
@@ -939,8 +940,7 @@ const route=()=>{
   if(!r||r==='home'||!pages[r]){H.hidden=false;S.hidden=true;S.innerHTML='';document.title='주식회사 늘푸른건설 | 도장·방수·습식 전문건설';return}
   const g=groupOf(r);
   const cur=r.startsWith('work-')?'works':r.startsWith('gallery-')?'news-gallery':r==='inquiry'?'inquiry-estimate':r;
-  const head=r.startsWith('biz-')?biz.find(b=>'biz-'+b.r===r).img:g.img;
-  S.innerHTML=`<div class="shead"><img src="img/${head}" alt=""><div><h1>${g.e}</h1><p>${g.s}</p></div></div><nav class="stabs" aria-label="${g.n} 하위 메뉴">${g.tabs.map(([h,n])=>`<a href="#${h}" class="${h===cur?'on':''}">${n}</a>`).join('')}</nav>`+pages[r]();
+  S.innerHTML=`<nav class="stabs" aria-label="${g.n} 하위 메뉴">${g.tabs.map(([h,n])=>`<a href="#${h}" class="${h===cur?'on':''}">${n}</a>`).join('')}</nav>`+pages[r]();
   H.hidden=true;S.hidden=false;
   const on=S.querySelector('.stabs a.on');if(on){const nb=on.parentNode;nb.scrollLeft=on.offsetLeft-(nb.clientWidth-on.offsetWidth)/2}
   document.title=(g.tabs.find(([h])=>h===cur)||[0,g.n])[1]+' · 늘푸른건설';
