@@ -96,11 +96,15 @@ header.solid{background:rgba(246,244,239,.86)}
 .float .x{position:absolute;top:2px;right:2px;width:34px;height:34px;background:var(--forest);border-color:rgba(255,255,255,.3)}
 
 /* hero */
-.hero{position:relative;height:100svh;min-height:620px;color:#fff;overflow:hidden;background:var(--forest)}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s;animation:zoom 18s ease-out both}
+/* 사진은 상단 메뉴 바로 아래부터 시작해 윗부분이 메뉴에 가려지지 않게 합니다 */
+.hero{--hd:clamp(88px,7vw,134px);position:relative;height:100svh;min-height:620px;color:#fff;overflow:hidden;background:linear-gradient(var(--stone) var(--hd),var(--forest) var(--hd))}
+.hero>img{position:absolute;inset:var(--hd) 0 0;width:100%;height:calc(100% - var(--hd));object-fit:cover;object-position:50% 0;transform-origin:50% 0;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s;animation:zoom 18s ease-out both}
 .hero>img.on{opacity:1;visibility:visible}
+/* 사진별 세로 위치: 0%는 맨 위, 100%는 맨 아래 */
+.hero>img.paint{object-position:50% 30%}.hero>img.water{object-position:50% 25%}.hero>img.wet{object-position:50% 30%}.hero>img.remodel{object-position:50% 50%}
+@media(max-aspect-ratio:7/8){.hero>img.paint{object-position:35% 30%}.hero>img.water{object-position:77% 25%}.hero>img.wet{object-position:15% 30%}.hero>img.remodel{object-position:65% 50%}}
 @keyframes zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,24,18,.55) 0%,rgba(13,24,18,.15) 45%,rgba(13,24,18,0) 70%),linear-gradient(180deg,rgba(13,24,18,.25) 0%,rgba(13,24,18,.05) 30%,rgba(13,24,18,.5) 60%,rgba(13,24,18,.9) 100%)}
+.hero::after{content:"";position:absolute;inset:var(--hd) 0 0;background:linear-gradient(90deg,rgba(13,24,18,.55) 0%,rgba(13,24,18,.15) 45%,rgba(13,24,18,0) 70%),linear-gradient(180deg,rgba(13,24,18,.25) 0%,rgba(13,24,18,.05) 30%,rgba(13,24,18,.5) 60%,rgba(13,24,18,.9) 100%)}
 .hero-in{position:absolute;z-index:2;inset:auto 0 0;padding:0 var(--pad) clamp(30px,3vw,56px)}
 .hero h1{font-size:clamp(20px,2.2vw,42px);font-weight:600;line-height:1.3;letter-spacing:-.02em;max-width:16em}
 .hero .sub{font-family:Pretendard,sans-serif;font-size:var(--f-body);color:rgba(255,255,255,.82);margin-top:18px;max-width:40em}
@@ -243,7 +247,9 @@ footer{background:var(--forest);color:rgba(255,255,255,.78);padding-block:clamp(
 .toast{position:fixed;left:50%;bottom:30px;z-index:90;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:99px;font-family:Pretendard,sans-serif;font-size:15px;opacity:0;pointer-events:none;transition:.3s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .draft{position:fixed;left:12px;bottom:12px;z-index:45;background:#fff;color:var(--ink);font-family:Pretendard,sans-serif;font-size:13px;padding:8px 12px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}
+ /* 애니메이션 효과를 끈 PC에서도 메인 사진은 넘어가되, 확대 없이 흐려지며 바뀝니다 */
+ .hero>img{transition:opacity 1.2s ease,visibility 1.2s!important}.hitem.on::after{width:100%}}
 
 /* ===== sub pages ===== */
 .shead{position:relative;height:min(100svh,1080px);min-height:520px;display:grid;place-items:center;text-align:center;color:#fff;background:var(--forest);overflow:hidden}
@@ -546,10 +552,10 @@ footer{background:var(--forest);color:rgba(255,255,255,.78);padding-block:clamp(
 <main id="home">
 <section class="hero">
   <!-- 순서: 도장, 방수, 습식, 리모델링 (아래 biz 순서와 같아야 합니다) -->
-  <img class="on" src="img/hero-paint.jpg" alt="흰 외벽과 통유리, 수영장이 있는 2층 주택" fetchpriority="high">
-  <img data-src="img/hero-water.jpg" alt="옥상 테라스와 수영장이 있는 주택">
-  <img data-src="img/hero-wet.jpg" alt="대리석 무늬 벽으로 마감된 욕실">
-  <img data-src="img/hero-remodel.jpg" alt="대리석 상판 아일랜드가 있는 흰색 주방">
+  <img class="paint on" src="img/hero-paint.jpg" alt="흰 외벽과 통유리, 수영장이 있는 2층 주택" fetchpriority="high">
+  <img class="water" data-src="img/hero-water.jpg" alt="옥상 테라스와 수영장이 있는 주택">
+  <img class="wet" data-src="img/hero-wet.jpg" alt="대리석 무늬 벽으로 마감된 욕실">
+  <img class="remodel" data-src="img/hero-remodel.jpg" alt="대리석 상판 아일랜드가 있는 흰색 주방">
   <div class="hero-in">
     <h1>기본에 충실한 시공,<br>끝까지 책임지는 현장</h1>
     <p class="sub">도장·방수·습식을 주력으로 하는 전문건설사, 주식회사 늘푸른건설입니다.</p>
@@ -774,10 +780,10 @@ let hi=0,ht;
 const heroImgs=[...document.querySelectorAll('.hero>img')];
 const loadHero=m=>{if(m.dataset.src){m.src=m.dataset.src;m.removeAttribute('data-src')}};
 /* 사진을 다 불러온 뒤에 바꿔서 빈 화면이 보이지 않게 합니다 */
-const showHero=()=>{const m=heroImgs[hi];loadHero(m);m.decode().then(()=>{if(m===heroImgs[hi])heroImgs.forEach(x=>x.classList.toggle('on',x===m))},()=>{})};
+const showHero=()=>{const m=heroImgs[hi];loadHero(m);const go=()=>{if(m===heroImgs[hi])heroImgs.forEach(x=>x.classList.toggle('on',x===m))};if(m.complete&&m.naturalWidth)go();else m.addEventListener('load',go,{once:true})};
 addEventListener('load',()=>heroImgs.forEach(loadHero));
 const drawHero=()=>{$('#hlist').innerHTML=biz.map((b,i)=>`<div class="hitem${i===hi?' on':''}" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${b.k}<span style="font-size:.55em;font-weight:500;opacity:.7;margin-left:10px">${b.e}</span></h3><div class="more"><div><p>${b.d.split('.')[0]}.</p><a class="btn lt" href="#biz-${b.r}">자세히 보기${arr}</a></div></div></div>`).join('');showHero()};
-const startHero=()=>{clearInterval(ht);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)ht=setInterval(()=>{hi=(hi+1)%4;drawHero()},5000)};
+const startHero=()=>{clearInterval(ht);ht=setInterval(()=>{hi=(hi+1)%4;drawHero()},5000)};
 drawHero();startHero();
 $('#hlist').addEventListener('click',e=>{if(e.target.closest('a'))return;const it=e.target.closest('.hitem');if(it){hi=+it.dataset.i;drawHero();startHero()}});
 
