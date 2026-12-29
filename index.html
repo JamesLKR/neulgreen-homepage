@@ -100,8 +100,9 @@ header.solid{background:rgba(246,244,239,.86)}
 .hero{--hd:clamp(88px,7vw,134px);position:relative;height:100svh;min-height:620px;color:#fff;overflow:hidden;background:linear-gradient(var(--stone) var(--hd),var(--forest) var(--hd))}
 .hero>img{position:absolute;inset:var(--hd) 0 0;width:100%;height:calc(100% - var(--hd));object-fit:cover;object-position:50% 0;transform-origin:50% 0;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s;animation:zoom 18s ease-out both}
 .hero>img.on{opacity:1;visibility:visible}
-.hero>img.wet{object-position:50% 30%}
-@media(max-aspect-ratio:7/8){.hero>img.paint{object-position:35% 0}.hero>img.water{object-position:77% 0}.hero>img.wet{object-position:15% 30%}.hero>img.remodel{object-position:65% 0}}
+/* 사진별 세로 위치: 0%는 맨 위, 100%는 맨 아래 */
+.hero>img.paint{object-position:50% 30%}.hero>img.water{object-position:50% 25%}.hero>img.wet{object-position:50% 30%}.hero>img.remodel{object-position:50% 50%}
+@media(max-aspect-ratio:7/8){.hero>img.paint{object-position:35% 30%}.hero>img.water{object-position:77% 25%}.hero>img.wet{object-position:15% 30%}.hero>img.remodel{object-position:65% 50%}}
 @keyframes zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:var(--hd) 0 0;background:linear-gradient(90deg,rgba(13,24,18,.55) 0%,rgba(13,24,18,.15) 45%,rgba(13,24,18,0) 70%),linear-gradient(180deg,rgba(13,24,18,.25) 0%,rgba(13,24,18,.05) 30%,rgba(13,24,18,.5) 60%,rgba(13,24,18,.9) 100%)}
 .hero-in{position:absolute;z-index:2;inset:auto 0 0;padding:0 var(--pad) clamp(30px,3vw,56px)}
