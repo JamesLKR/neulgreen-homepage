@@ -97,9 +97,10 @@ header.solid{background:rgba(246,244,239,.86)}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:620px;color:#fff;overflow:hidden;background:var(--forest)}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 18s ease-out both}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s;animation:zoom 18s ease-out both}
+.hero>img.on{opacity:1;visibility:visible}
 @keyframes zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,24,18,.25) 0%,rgba(13,24,18,0) 30%,rgba(13,24,18,.35) 55%,rgba(13,24,18,.88) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,24,18,.55) 0%,rgba(13,24,18,.15) 45%,rgba(13,24,18,0) 70%),linear-gradient(180deg,rgba(13,24,18,.25) 0%,rgba(13,24,18,.05) 30%,rgba(13,24,18,.5) 60%,rgba(13,24,18,.9) 100%)}
 .hero-in{position:absolute;z-index:2;inset:auto 0 0;padding:0 var(--pad) clamp(30px,3vw,56px)}
 .hero h1{font-size:clamp(20px,2.2vw,42px);font-weight:600;line-height:1.3;letter-spacing:-.02em;max-width:16em}
 .hero .sub{font-family:Pretendard,sans-serif;font-size:var(--f-body);color:rgba(255,255,255,.82);margin-top:18px;max-width:40em}
@@ -544,7 +545,11 @@ footer{background:var(--forest);color:rgba(255,255,255,.78);padding-block:clamp(
 
 <main id="home">
 <section class="hero">
-  <img src="img/hero.jpg" alt="벽돌과 유리로 마감된 2층 건축물 외관" fetchpriority="high">
+  <!-- 순서: 도장, 방수, 습식, 리모델링 (아래 biz 순서와 같아야 합니다) -->
+  <img class="on" src="img/hero-paint.jpg" alt="파란 하늘 아래 흰 외벽의 주택" fetchpriority="high">
+  <img data-src="img/hero-water.jpg" alt="옥상 테라스와 수영장이 있는 주택">
+  <img data-src="img/hero-wet.jpg" alt="대리석 무늬 벽으로 마감된 욕실">
+  <img data-src="img/hero-remodel.jpg" alt="대리석 상판 아일랜드가 있는 흰색 주방">
   <div class="hero-in">
     <h1>기본에 충실한 시공,<br>끝까지 책임지는 현장</h1>
     <p class="sub">도장·방수·습식을 주력으로 하는 전문건설사, 주식회사 늘푸른건설입니다.</p>
@@ -766,7 +771,12 @@ const SNS=[
 document.querySelectorAll('[data-sns]').forEach(el=>{el.innerHTML=SNS.filter(x=>x[1]).map(([k,u,n,ic])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="늘푸른건설 ${n} (새 창)">${ic}<span>${n}</span></a>`).join('')});
 /* ---------- 메인 ---------- */
 let hi=0,ht;
-const drawHero=()=>{$('#hlist').innerHTML=biz.map((b,i)=>`<div class="hitem${i===hi?' on':''}" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${b.k}<span style="font-size:.55em;font-weight:500;opacity:.7;margin-left:10px">${b.e}</span></h3><div class="more"><div><p>${b.d.split('.')[0]}.</p><a class="btn lt" href="#biz-${b.r}">자세히 보기${arr}</a></div></div></div>`).join('')};
+const heroImgs=[...document.querySelectorAll('.hero>img')];
+const loadHero=m=>{if(m.dataset.src){m.src=m.dataset.src;m.removeAttribute('data-src')}};
+/* 사진을 다 불러온 뒤에 바꿔서 빈 화면이 보이지 않게 합니다 */
+const showHero=()=>{const m=heroImgs[hi];loadHero(m);m.decode().then(()=>{if(m===heroImgs[hi])heroImgs.forEach(x=>x.classList.toggle('on',x===m))},()=>{})};
+addEventListener('load',()=>heroImgs.forEach(loadHero));
+const drawHero=()=>{$('#hlist').innerHTML=biz.map((b,i)=>`<div class="hitem${i===hi?' on':''}" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${b.k}<span style="font-size:.55em;font-weight:500;opacity:.7;margin-left:10px">${b.e}</span></h3><div class="more"><div><p>${b.d.split('.')[0]}.</p><a class="btn lt" href="#biz-${b.r}">자세히 보기${arr}</a></div></div></div>`).join('');showHero()};
 const startHero=()=>{clearInterval(ht);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)ht=setInterval(()=>{hi=(hi+1)%4;drawHero()},5000)};
 drawHero();startHero();
 $('#hlist').addEventListener('click',e=>{if(e.target.closest('a'))return;const it=e.target.closest('.hitem');if(it){hi=+it.dataset.i;drawHero();startHero()}});
