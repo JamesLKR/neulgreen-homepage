@@ -110,7 +110,7 @@ header.solid{background:rgba(246,244,239,.86)}
 .hero .sub{font-family:Pretendard,sans-serif;font-size:var(--f-body);color:rgba(255,255,255,.82);margin-top:18px;max-width:40em}
 .hlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,40px);margin-top:clamp(28px,3vw,56px)}
 .hitem{position:relative;padding-top:22px;color:rgba(255,255,255,.55);cursor:pointer;transition:color .4s}
-.hitem::before,.hitem::after{content:"";position:absolute;left:0;top:0;height:2px;background:rgba(255,255,255,.25);width:100%}
+.hitem::before,.hitem::after{content:"";position:absolute;left:0;top:0;height:3px;border-radius:2px;background:rgba(255,255,255,.3);width:100%}
 .hitem::after{background:#fff;width:0}
 .hitem.on{color:#fff}
 .hitem.on::after{animation:bar 5s linear forwards}
@@ -248,8 +248,8 @@ footer{background:var(--forest);color:rgba(255,255,255,.78);padding-block:clamp(
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .draft{position:fixed;left:12px;bottom:12px;z-index:45;background:#fff;color:var(--ink);font-family:Pretendard,sans-serif;font-size:13px;padding:8px 12px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}
- /* 애니메이션 효과를 끈 PC에서도 메인 사진은 넘어가되, 확대 없이 흐려지며 바뀝니다 */
- .hero>img{transition:opacity 1.2s ease,visibility 1.2s!important}.hitem.on::after{width:100%}}
+ /* 애니메이션 효과를 끈 PC에서도 메인 사진은 넘어가고 공종 위 실선도 차오릅니다. 확대 효과만 뺍니다 */
+ .hero>img{transition:opacity 1.2s ease,visibility 1.2s!important}.hitem.on::after{animation:bar 5s linear forwards!important}}
 
 /* ===== sub pages ===== */
 .shead{position:relative;height:min(100svh,1080px);min-height:520px;display:grid;place-items:center;text-align:center;color:#fff;background:var(--forest);overflow:hidden}
@@ -661,8 +661,9 @@ const PART='010-3272-8305',TEL='032-221-4464',MOB='010-2027-4464',FAX='032-246-4
 const ADDR='인천광역시 미추홀구 아암대로 109, 1층 111호 (용현동, 청솔프라자)';
 
 /* ---------- 공통 데이터 ---------- */
+/* h: 메인화면 맨 위에 나오는 짧은 문구. 없으면 d의 첫 문장이 나옵니다 */
 const biz=[
- {k:'도장',e:'Painting',r:'paint',img:'yh3.jpg',d:'건축물 내·외부 수성·유성 도장부터 바탕 퍼티, 외벽 스타코플렉스, 마블 에폭시 바닥과 주차라인까지 다룹니다. 관공서·군부대·학교와 상업공간 도장 실적을 갖추고 있습니다.',t:['내·외부 도장','바탕 퍼티','스타코플렉스','에폭시·마블 바닥','주차라인','계단실 무늬코트'],
+ {k:'도장',e:'Painting',r:'paint',img:'yh3.jpg',h:'건축물 내·외부 수성·유성 도장부터 바탕 퍼티, 외벽 스타코플렉스, 바닥 에폭시와 주차라인까지 다룹니다.',d:'건축물 내·외부 수성·유성 도장부터 바탕 퍼티, 외벽 스타코플렉스, 마블 에폭시 바닥과 주차라인까지 다룹니다. 관공서·군부대·학교와 상업공간 도장 실적을 갖추고 있습니다.',t:['내·외부 도장','바탕 퍼티','스타코플렉스','에폭시·마블 바닥','주차라인','계단실 무늬코트'],
   st:'칠은 마지막에 보이지만, 품질은 바탕에서 결정됩니다. 퍼티와 샌딩부터 상도까지 공정 순서를 지킵니다.',
   sp:[['시공 범위','건축물 내·외부 도장, 바탕 퍼티, 외벽 마감(스타코플렉스), 에폭시·마블 에폭시 바닥, 주차라인, 계단실 무늬코트'],['관련 면허','도장공사업 (주력 분야)'],['보유 자격','건축도장기능사 4명'],['주요 발주처','인천소방본부, 대한적십자사, 제2해병사단, 학교, 민간 건설사']]},
  {k:'방수',e:'Waterproofing',r:'water',img:'sr1.jpg',d:'아파트·상가·공공건물 옥상의 우레탄·시트 방수와 화장실 도막·액체방수를 시공합니다. 하자가 잦은 부위를 먼저 점검하고, 바탕 처리부터 상도까지 공정 순서를 지킵니다.',t:['옥상 우레탄 방수','시트 방수','화장실 도막·액체방수','누수 보수'],
@@ -671,7 +672,7 @@ const biz=[
  {k:'습식',e:'Masonry & Plaster',r:'wet',img:'gd-wall.jpg',d:'미장·조적·타일 등 습식 공정을 시공합니다. 학교 화장실 조적, 엘리베이터 피트 내벽 미장, 콘크리트 벽 바탕 만들기처럼 마감 품질을 좌우하는 기초 공정을 직영팀이 맡습니다.',t:['미장','조적','타일','바탕 정리'],
   st:'반듯한 벽과 바닥이 모든 마감의 기준이 됩니다. 미장·조적·타일을 직영팀이 직접 시공합니다.',
   sp:[['시공 범위','미장, 조적, 타일, 콘크리트 면 바탕 정리'],['관련 면허','습식공사업 (주력 분야)'],['주요 실적','강화 교동중고등학교 환경개선공사(조적·미장), 소방센터, 군 훈련장, 공원 시설 등 신축공사의 조적·미장'],['함께 하는 공종','도장·방수와 묶어 한 번에 시공 가능']]},
- {k:'리모델링',e:'Remodeling',r:'remodel',img:'sc2.jpg',d:'노후 교실·복도, 화장실, 사무실을 고쳐 다시 쓰게 만듭니다. 초등학교 교실 리모델링과 지하철 역사 노후화장실 개량처럼 철거 뒤 바탕 정리부터 도장·방수·습식 마감까지 한 회사가 맡는 개량 공사를 수행합니다.',t:['학교 교실·복도','화장실 개량','사무실·매장','천장·벽체 마감'],
+ {k:'리모델링',e:'Remodeling',r:'remodel',img:'sc2.jpg',h:'주거공간, 노후 교실·복도, 화장실, 사무실까지 공간을 새롭게 고칩니다.',d:'노후 교실·복도, 화장실, 사무실을 고쳐 다시 쓰게 만듭니다. 초등학교 교실 리모델링과 지하철 역사 노후화장실 개량처럼 철거 뒤 바탕 정리부터 도장·방수·습식 마감까지 한 회사가 맡는 개량 공사를 수행합니다.',t:['학교 교실·복도','화장실 개량','사무실·매장','천장·벽체 마감'],
   st:'여러 공종이 얽히는 리모델링일수록 한 회사가 끝까지 맡아야 합니다. 도장·방수·습식을 한 팀으로 묶어 시공합니다.',
   sp:[['시공 범위','노후 시설 개량, 화장실 개량, 실내 천장·벽체 마감'],['관련 면허','도장·습식·방수·석공공사업'],['주요 실적','초등학교 교실·복도 리모델링, 인천교통공사 1호선 선학역 노후화장실 개량공사 (원도급)'],['장점','여러 공종을 한 회사가 맡아 일정과 책임이 한곳으로 모입니다']]}];
 
@@ -782,7 +783,7 @@ const loadHero=m=>{if(m.dataset.src){m.src=m.dataset.src;m.removeAttribute('data
 /* 사진을 다 불러온 뒤에 바꿔서 빈 화면이 보이지 않게 합니다 */
 const showHero=()=>{const m=heroImgs[hi];loadHero(m);const go=()=>{if(m===heroImgs[hi])heroImgs.forEach(x=>x.classList.toggle('on',x===m))};if(m.complete&&m.naturalWidth)go();else m.addEventListener('load',go,{once:true})};
 addEventListener('load',()=>heroImgs.forEach(loadHero));
-const drawHero=()=>{$('#hlist').innerHTML=biz.map((b,i)=>`<div class="hitem${i===hi?' on':''}" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${b.k}<span style="font-size:.55em;font-weight:500;opacity:.7;margin-left:10px">${b.e}</span></h3><div class="more"><div><p>${b.d.split('.')[0]}.</p><a class="btn lt" href="#biz-${b.r}">자세히 보기${arr}</a></div></div></div>`).join('');showHero()};
+const drawHero=()=>{$('#hlist').innerHTML=biz.map((b,i)=>`<div class="hitem${i===hi?' on':''}" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${b.k}<span style="font-size:.55em;font-weight:500;opacity:.7;margin-left:10px">${b.e}</span></h3><div class="more"><div><p>${b.h||b.d.split('.')[0]+'.'}</p><a class="btn lt" href="#biz-${b.r}">자세히 보기${arr}</a></div></div></div>`).join('');showHero()};
 const startHero=()=>{clearInterval(ht);ht=setInterval(()=>{hi=(hi+1)%4;drawHero()},5000)};
 drawHero();startHero();
 $('#hlist').addEventListener('click',e=>{if(e.target.closest('a'))return;const it=e.target.closest('.hitem');if(it){hi=+it.dataset.i;drawHero();startHero()}});
